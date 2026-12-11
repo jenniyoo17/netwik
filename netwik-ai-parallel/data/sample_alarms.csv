@@ -1,0 +1,13 @@
+ts,site_id,region,layer,alarm_type,severity,message,synthetic
+0,TR-01,north,transport,LINK_DOWN,5,fiber cut on TR-01,true
+1,RA-11,north,radio,LOS,4,loss of signal,true
+1,RA-12,north,radio,LOS,4,loss of signal,true
+2,RA-13,north,radio,LOS,4,loss of signal,true
+2,CO-01,north,core,BACKHAUL_LOST,3,backhaul lost,true
+3,RA-11,north,radio,CELL_DOWN,4,cell down,true
+3,RA-12,north,radio,CELL_DOWN,4,cell down,true
+4,RA-13,north,radio,CELL_DOWN,4,cell down,true
+10,PW-07,south,power,AC_FAIL,1,flapping alarm,true
+10.5,PW-07,south,power,AC_FAIL,1,flapping alarm,true
+11,PW-07,south,power,AC_FAIL,1,flapping alarm,true
+20,RA-21,south,radio,TEMP_HIGH,2,temperature high,true

@@ -1,0 +1,8 @@
+services:
+  netwik:
+    build: .
+    ports: ["8000:8000"]
+    volumes:
+      - ./logs:/app/logs                          # feedback log survives restarts
+      - ./benchmarks/results:/app/benchmarks/results
+    # cpus: "8"   # uncomment to give the container more cores for the speedup demo

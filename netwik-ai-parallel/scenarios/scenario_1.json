@@ -1,0 +1,29 @@
+{
+  "id": 1,
+  "name": "Fiber cut storm",
+  "short": "One transport link fails; hundreds of downstream alarms fire.",
+  "description": "Fibre segment FIB-BLR-2 is cut. Every tower behind it raises transport and radio alarms. The engine should collapse the storm into one incident rooted at the segment.",
+  "seed": 11,
+  "speed": 1,
+  "workers": 4,
+  "topology": {
+    "regions": [
+      "BLR",
+      "HYD"
+    ],
+    "segments": 3,
+    "towers_per_segment": 20,
+    "feeders_per_region": 4
+  },
+  "faults": [
+    {
+      "kind": "fiber_cut",
+      "target": "FIB-BLR-2",
+      "t": 5
+    }
+  ],
+  "expected_roots": [
+    "FIB-BLR-2"
+  ],
+  "runner": "member3"
+}

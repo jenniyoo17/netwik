@@ -1,0 +1,30 @@
+{
+  "id": 2,
+  "name": "Tower power outage",
+  "short": "Mains fails on a tower cluster; radio alarms are symptoms.",
+  "description": "Power feeder PWR-HYD-2 loses mains and goes silent (its own monitoring died with it). Towers behind it raise power and radio alarms. The engine must infer the feeder as root cause from the symptoms.",
+  "seed": 22,
+  "speed": 1,
+  "workers": 4,
+  "topology": {
+    "regions": [
+      "BLR",
+      "HYD"
+    ],
+    "segments": 3,
+    "towers_per_segment": 20,
+    "feeders_per_region": 4
+  },
+  "faults": [
+    {
+      "kind": "power_outage",
+      "target": "PWR-HYD-2",
+      "t": 5,
+      "silent": true
+    }
+  ],
+  "expected_roots": [
+    "PWR-HYD-2"
+  ],
+  "runner": "member3"
+}

@@ -1,0 +1,34 @@
+{
+  "id": 4,
+  "name": "Noise and flapping",
+  "short": "Repeated low-severity and duplicate alarms; nothing real.",
+  "description": "Flapping links and low-severity warnings repeat across many sites. The classifier and noise filter should drop them all: zero incidents is the correct answer.",
+  "seed": 44,
+  "speed": 10,
+  "workers": 4,
+  "topology": {
+    "regions": [
+      "BLR",
+      "HYD"
+    ],
+    "segments": 3,
+    "towers_per_segment": 20,
+    "feeders_per_region": 4
+  },
+  "faults": [
+    {
+      "kind": "flapping",
+      "sites": 60,
+      "t": 0,
+      "duration": 60
+    },
+    {
+      "kind": "load_burst",
+      "alarms": 1500,
+      "t": 0,
+      "duration": 60
+    }
+  ],
+  "expected_roots": [],
+  "runner": "member3"
+}

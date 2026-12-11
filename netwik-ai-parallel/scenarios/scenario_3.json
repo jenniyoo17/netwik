@@ -1,0 +1,29 @@
+{
+  "id": 3,
+  "name": "Bad config push",
+  "short": "Many sites alarm at once with no physical fault.",
+  "description": "A bad configuration push hits 50 scattered towers within about a second. Nothing upstream failed. The engine should blame the configuration change, not a physical fault.",
+  "seed": 33,
+  "speed": 1,
+  "workers": 4,
+  "topology": {
+    "regions": [
+      "BLR",
+      "HYD"
+    ],
+    "segments": 3,
+    "towers_per_segment": 20,
+    "feeders_per_region": 4
+  },
+  "faults": [
+    {
+      "kind": "config_push",
+      "sites": 50,
+      "t": 5
+    }
+  ],
+  "expected_roots": [
+    "NMS-CONFIG"
+  ],
+  "runner": "member3"
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09131f">
+<title>Netwik · Alarm intelligence</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Netwik home">
+    <span class="brand-mark" aria-hidden="true">N</span>
+    <span><strong>NETWIK</strong><small>ALARM INTELLIGENCE</small></span>
+  </a>
+  <div class="topbar-center"><span class="live-dot"></span> SIMULATION ENVIRONMENT</div>
+  <span id="engine-chip" class="chip">Connecting engine…</span>
+  <nav aria-label="Pages">
+    <a href="/" aria-current="page">Live simulation</a>
+    <a href="/benchmark">Performance</a>
+  </nav>
+</header>
+
+<div class="scope" role="note">
+  <span aria-hidden="true">ⓘ</span>
+  Safe replay environment · Recorded or synthetic alarms only · Advice is for demonstration and takes no action on a real network.
+</div>
+
+<main class="layout">
+  <aside class="control-rail" aria-label="Simulation controls">
+    <section class="panel setup-panel">
+      <div class="eyebrow"><span class="eyebrow-line"></span> SIMULATION LAB</div>
+      <h1>Make sense of the storm.</h1>
+      <p class="intro-copy">Choose a network failure. Watch alarms flood in, then see the system connect symptoms to their likely cause.</p>
+
+      <div class="section-heading">
+        <h2>Choose a scenario</h2>
+        <span class="step-tag">01 / 02</span>
+      </div>
+      <div id="scenarios" class="scenario-list" role="group" aria-label="Available scenarios"></div>
+
+      <div class="settings">
+        <label class="field-label" id="speed-l">Replay speed</label>
+        <div class="seg" id="speed" role="group" aria-labelledby="speed-l"></div>
+        <label class="field-label" id="workers-l">Processing workers</label>
+        <div class="seg" id="workers" role="group" aria-labelledby="workers-l"></div>
+        <p class="small muted" id="cpu-note"></p>
+      </div>
+      <button class="btn primary start-btn" id="start" type="button" disabled>
+        <span class="play-icon" aria-hidden="true">▶</span> Start simulation
+      </button>
+      <button class="btn stop-btn" id="stop" type="button" disabled>Stop simulation</button>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <p class="small selection-hint" id="selection-hint">Select a scenario to configure your run.</p>
+    </section>
+
+    <section class="panel feedback-panel">
+      <div class="feedback-icon" aria-hidden="true">↗</div>
+      <div>
+        <h2>Help us learn</h2>
+        <p class="small muted">Your accept/reject feedback is logged for review only. It never triggers a network action.</p>
+        <p class="feedback-count" id="fb-count">Loading feedback…</p>
+      </div>
+    </section>
+  </aside>
+
+  <section class="workspace" aria-label="Live simulation results">
+    <section class="hero panel" aria-live="polite">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> LIVE ANALYSIS</div>
+        <h2 id="state">Ready when you are.</h2>
+        <p id="hero-subtitle">Select a scenario, then start the simulation to see alarm correlation in action.</p>
+      </div>
+      <div class="hero-meta">
+        <span class="chip" id="syn-chip" hidden>SIMULATED DATA</span>
+        <span class="elapsed" id="elapsed"></span>
+      </div>
+      <div class="pipeline-steps" aria-label="Pipeline stages">
+        <div class="pipe-step" data-phase="ingest"><span class="pipe-number">01</span><span><b>Receive</b><small>Alarm stream</small></span></div>
+        <span class="pipe-connector"></span>
+        <div class="pipe-step" data-phase="filter"><span class="pipe-number">02</span><span><b>Filter</b><small>Noise & repeats</small></span></div>
+        <span class="pipe-connector"></span>
+        <div class="pipe-step" data-phase="correlate"><span class="pipe-number">03</span><span><b>Correlate</b><small>Related symptoms</small></span></div>
+        <span class="pipe-connector"></span>
+        <div class="pipe-step" data-phase="diagnose"><span class="pipe-number">04</span><span><b>Explain</b><small>Likely root cause</small></span></div>
+      </div>
+    </section>
+
+    <section class="panel storm-panel">
+      <div class="panel-heading">
+        <div>
+          <div class="eyebrow">THE ALARM STORM</div>
+          <h2>From thousands of signals to a clear picture</h2>
+        </div>
+        <span class="stream-status" id="stream-status"><i></i> STANDING BY</span>
+      </div>
+
+      <div class="storm-visual" id="storm-visual" data-active="false" aria-hidden="true">
+        <div class="storm-grid"></div>
+        <div class="storm-sweep"></div>
+        <div class="storm-pulses" id="storm-pulses"></div>
+        <div class="storm-caption"><span class="live-dot"></span><span id="storm-caption">Waiting for alarm data</span></div>
+        <div class="storm-total"><strong id="storm-total">0</strong><span>ALARMS RECEIVED</span></div>
+      </div>
+      <p class="visual-note">The animation reflects incoming alarm volume; individual alarm records are not shown in this replay view.</p>
+
+      <div class="funnel-wrap">
+        <div class="funnel-label"><span>LIVE REDUCTION</span><span>Counts update as the pipeline processes the replay</span></div>
+        <div class="funnel" id="funnel"></div>
+        <p class="collapse-line" id="collapse">Your results will appear here as the simulation runs.</p>
+      </div>
+      <div class="metrics" id="metrics"></div>
+    </section>
+
+    <div class="results-grid">
+      <section class="panel diagnosis-panel">
+        <div class="panel-heading">
+          <div><div class="eyebrow">ROOT-CAUSE ANALYSIS</div><h2>What actually happened</h2></div>
+          <span class="result-count" id="result-count">0 incidents</span>
+        </div>
+        <div id="cards"><div class="empty"><span class="empty-icon">⌁</span><b>No diagnosis yet</b><span>Start a simulation and the root cause will appear here in plain language.</span></div></div>
+      </section>
+      <div class="side-results">
+        <section class="panel verdict-panel">
+          <div class="eyebrow">GROUND-TRUTH CHECK</div>
+          <h2>Did we find the cause?</h2>
+          <div id="verdict"><span class="muted small">Shown after the simulation.</span></div>
+        </section>
+        <section class="panel impact-panel">
+          <div class="eyebrow">NETWORK IMPACT</div>
+          <h2>Affected sites</h2>
+          <p class="small muted">Sites in the diagnosed incident, ranked by estimated subscriber impact.</p>
+          <div class="scroll-x" id="impact"><div class="empty compact">No affected sites yet.</div></div>
+        </section>
+      </div>
+    </div>
+    <footer class="page-foot">Demonstration only · Root-cause scores are heuristic, not calibrated probabilities.</footer>
+  </section>
+</main>
+<script src="/static/vendor/chart.umd.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

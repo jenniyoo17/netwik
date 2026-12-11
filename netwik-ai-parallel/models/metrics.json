@@ -1,0 +1,48 @@
+{
+  "meta": {
+    "trained_on": [
+      "synthetic x150 batches"
+    ],
+    "train_rows": 50973,
+    "seed": 42,
+    "sklearn": "1.9.1",
+    "trained_at": "2026-12-08 11:01:54",
+    "note": "Synthetic metrics describe the generator; BGL is supercomputer data, not telecom."
+  },
+  "results": [
+    {
+      "dataset": "synthetic (injected)",
+      "model": "random forest",
+      "n": 16533,
+      "threat_share": 0.2135,
+      "precision": 0.9448,
+      "recall": 0.8626,
+      "f1": 0.9018,
+      "accuracy": 0.9599,
+      "confusion_matrix": {
+        "tn": 12825,
+        "fp": 178,
+        "fn": 485,
+        "tp": 3045
+      },
+      "roc_auc": 0.9379
+    },
+    {
+      "dataset": "synthetic (injected)",
+      "model": "rule baseline",
+      "n": 16533,
+      "threat_share": 0.2135,
+      "precision": 0.9039,
+      "recall": 0.8575,
+      "f1": 0.8801,
+      "accuracy": 0.9501,
+      "confusion_matrix": {
+        "tn": 12681,
+        "fp": 322,
+        "fn": 503,
+        "tp": 3027
+      },
+      "roc_auc": 0.9302
+    }
+  ]
+}

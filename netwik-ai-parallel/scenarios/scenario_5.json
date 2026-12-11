@@ -1,0 +1,41 @@
+{
+  "id": 5,
+  "name": "Concurrent faults + load burst",
+  "short": "Two unrelated faults in two regions under a heavy noise burst.",
+  "description": "A fibre cut in Hyderabad and a power outage in Bangalore, 30 seconds apart, buried in a burst of 24,000 background alarms. Run it at 50x or 100x with 1, 2, 4 and 8 workers to see the speedup.",
+  "seed": 55,
+  "speed": 50,
+  "workers": 8,
+  "topology": {
+    "regions": [
+      "BLR",
+      "HYD"
+    ],
+    "segments": 3,
+    "towers_per_segment": 20,
+    "feeders_per_region": 4
+  },
+  "faults": [
+    {
+      "kind": "fiber_cut",
+      "target": "FIB-HYD-3",
+      "t": 10
+    },
+    {
+      "kind": "power_outage",
+      "target": "PWR-BLR-3",
+      "t": 40
+    },
+    {
+      "kind": "load_burst",
+      "alarms": 24000,
+      "t": 0,
+      "duration": 70
+    }
+  ],
+  "expected_roots": [
+    "FIB-HYD-3",
+    "PWR-BLR-3"
+  ],
+  "runner": "member1"
+}

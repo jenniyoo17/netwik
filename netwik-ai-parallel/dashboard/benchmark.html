@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance · Netwik Alarm Intelligence</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Netwik home">
+    <span class="brand-mark" aria-hidden="true">N</span>
+    <span><strong>NETWIK</strong><small>ALARM INTELLIGENCE</small></span>
+  </a>
+  <div class="topbar-center"><span class="live-dot"></span> SIMULATION ENVIRONMENT</div>
+  <span id="engine-chip" class="chip">Connecting engine…</span>
+  <nav aria-label="Pages">
+    <a href="/">Live simulation</a>
+    <a href="/benchmark" aria-current="page">Performance</a>
+  </nav>
+</header>
+<div class="scope" role="note"><span aria-hidden="true">ⓘ</span> Benchmarks are local replay measurements. Results depend on this machine and are not production-network performance claims.</div>
+<main class="page">
+  <section class="panel evaluation-panel">
+    <div class="eyebrow"><span class="eyebrow-line"></span> HELD-OUT EVALUATION</div>
+    <div class="evaluation-title">
+      <div>
+        <h1>Test on data the run hasn’t seen.</h1>
+        <p class="small muted">Choose one of 50 seeded datasets, each with at least 1,000,000 labeled alarms. The same stream is run serially and with your selected worker count.</p>
+      </div>
+      <span class="chip syn">SYNTHETIC · NOT CARRIER DATA</span>
+    </div>
+    <div class="evaluation-controls">
+      <label for="eval-dataset">Unrun test dataset</label>
+      <select id="eval-dataset" class="btn"></select>
+      <label for="eval-workers">Parallel workers</label>
+      <select id="eval-workers" class="btn">
+        <option value="1">1 · serial only</option>
+        <option value="2" selected>2 workers</option>
+        <option value="4">4 workers</option>
+        <option value="8">8 workers</option>
+      </select>
+      <button class="btn primary" id="eval-run">Run holdout evaluation</button>
+    </div>
+    <div class="evaluation-disclaimer" id="eval-disclaimer">
+      No real labeled alarm data has been provided. These generated holdouts are new seeded samples from this project’s synthetic scenario generator, not evidence of real-network accuracy. Raw alarms are regenerated for both passes; only results are saved.
+    </div>
+    <div class="evaluation-progress" id="eval-progress" hidden>
+      <div class="progress-label"><span id="eval-status">Preparing evaluation…</span><span id="eval-percent">0%</span></div>
+      <div class="progress-track"><i id="eval-progress-fill"></i></div>
+    </div>
+    <div id="eval-result"></div>
+    <div id="eval-history"></div>
+  </section>
+
+  <section class="panel benchmark-intro">
+    <div class="eyebrow"><span class="eyebrow-line"></span> PERFORMANCE LAB</div>
+    <h1>Measure the work, not the promise.</h1>
+    <p class="small muted" id="intro"></p>
+    <div class="row">
+      <label class="small" for="source">Results to show</label>
+      <select id="source" class="btn"><option value="member1">Member 1 benchmark files</option><option value="quick">Quick run in this page</option></select>
+      <button class="btn primary" id="run">Run quick benchmark (1, 2, 4, 8 workers)</button>
+      <button class="btn" id="sweep">Run input-size sweep</button>
+      <span class="small muted" id="progress" aria-live="polite"></span>
+    </div>
+    <p class="small muted">Quick runs replay scenario 5 as fast as possible (no pacing) so only processing time is measured. Each run takes a few seconds per setting.</p>
+  </section>
+
+  <div class="note" id="cpu-note" style="margin-top:1rem"></div>
+
+  <div class="grid2" style="margin-top:1rem">
+    <section class="panel"><h2>Speedup (serial time ÷ parallel time)</h2><div class="chart-box"><canvas id="c-speed"></canvas></div></section>
+    <section class="panel"><h2>Efficiency (speedup ÷ workers)</h2><div class="chart-box"><canvas id="c-eff"></canvas></div></section>
+    <section class="panel"><h2>Throughput (alarms per second)</h2><div class="chart-box"><canvas id="c-thr"></canvas></div></section>
+    <section class="panel"><h2>Diagnosis latency (ms)</h2><div class="chart-box"><canvas id="c-lat"></canvas></div></section>
+  </div>
+
+  <section class="panel" style="margin-top:1rem">
+    <h2>Results table</h2>
+    <div class="scroll-x" id="table"></div>
+  </section>
+
+  <section class="panel">
+    <h2>How to read these numbers</h2>
+    <p class="small">Speedup is limited by the serial part of the pipeline (Amdahl's law): if a fraction <i>s</i> of the work cannot be split, speedup can never exceed 1/<i>s</i>. Starting worker processes and copying data between them adds overhead, so on small inputs the parallel run can be slower than the serial one. The input-size sweep shows where parallel starts to win. Results depend on this machine's core count and are reported as measured.</p>
+  </section>
+</main>
+<script src="/static/vendor/chart.umd.js"></script>
+<script src="/static/bench.js"></script>
+</body>
+</html>
